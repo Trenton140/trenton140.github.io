@@ -59,6 +59,16 @@ A single-page React 19 app built with Vite. Plain CSS (CSS Modules + theme varia
   `src/assets/images/logos/`). CI does **not** run the optimizer.
   The WebP files must be committed.
 
+## Grind Lab under `public/grindlab/`
+
+`trentontong/public/grindlab/` is the web version of Grind Lab, served at **/grindlab/**. It is a finished build, copied as-is by Vite.
+
+- **Don't edit files in that folder.** The code is in the private `Trenton140/grind-lab` repo. To update it, switch this repo to a branch
+  and run `scripts/web.sh path/to/this/repo` there, then open a pull request here.
+- **Nothing on this site links to it, on purpose.** Its page also asks search engines not to list it. Don't add it to `content.js`,
+  a sitemap or `robots.txt` (a line there would announce the address).
+- It has no backend. Choices are kept in the visitor's browser.
+
 ## Develop, test, build
 
 Requires **Node 22.12+** (CI uses Node 22). All commands run from `trentontong/`.

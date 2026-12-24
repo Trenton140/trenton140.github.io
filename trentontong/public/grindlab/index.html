@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Grind Lab</title>
+  <meta name="description" content="Find the exact setting for your coffee grinder.">
+  <!-- Reached by link only: search engines are asked not to list it. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c050c" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Grind Lab">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <style>
+    :root { color-scheme: light dark; }
+    html, body, #app { margin: 0; height: 100%; overflow: hidden; background: light-dark(#fff, #1c050c); }
+    #loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; text-align: center; padding: 24px;
+      color: light-dark(#2c0713, #ffe9ee); font: 500 17px/1.4 system-ui, sans-serif; }
+    #loading p { margin: 0; max-width: 22em; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="loading" role="status">
+    <svg width="110" height="76" viewBox="0 0 55 38" fill="currentColor" aria-hidden="true"><path d="M0,0h3v38h-3zM7,0h5v38h-5zM16,0h8v38h-8zM28,0h11v38h-11zM43,0h12v38h-12z"/></svg>
+    <p id="message">Loading Grind Lab</p>
+  </div>
+  <script>
+    // Older browsers can't run the app at all, so say so instead of loading forever.
+    const fail = () => { const m = document.getElementById('message'); if (m) m.textContent = "Grind Lab couldn't start. Update your browser, then try again. On iPhone, you need iOS 18.2 or later."; };
+    window.addEventListener('error', fail);
+    window.addEventListener('unhandledrejection', fail);
+  </script>
+  <script src="grindlab.js"></script>
+</body>
+</html>
