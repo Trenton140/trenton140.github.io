@@ -59,30 +59,6 @@ A single-page React 19 app built with Vite. Plain CSS (CSS Modules + theme varia
   `src/assets/images/logos/`). CI does **not** run the optimizer.
   The WebP files must be committed.
 
-## The private trip app under `public/japan26/`
-
-`trentontong/public/japan26/` is a separate, dependency-free web app (plain HTML, CSS and JS, copied as-is by Vite). It is a
-**private app with a public shell**:
-
-- Nothing about the trip may ever be committed here: no itinerary, dates, hotels, names, booking codes or backend address.
-  The shell only knows how to join with an invite link, then fetches the plan and shared data from a private backend
-  (a Google Apps Script bound to a Google Sheet in the owner's Drive) and keeps them in the phone's local storage.
-- The invite link carries the backend's deployment id and a personal key, so neither appears in this repo.
-- The plan is updated through the backend's admin endpoint, not by editing files here. The backend code, the plan and the
-  keys live in the owner's Drive folder "Japan26 App (private)".
-- `index.html` has a strict Content-Security-Policy (no inline scripts or styles). Keep it: build HTML with escaped strings,
-  use classes instead of `style=""`, and add no third-party requests.
-- `index.html` also refuses to run inside a frame (first lines of `js/app.js`). Keep that guard.
-- Look: snow-paper background, indigo ink, one hanko red (`css/app.css` tokens). Two self-hosted OFL fonts in `fonts/`:
-  Zen Kaku Gothic New for the interface, DotGothic16 for the till receipt, keypad, times and codes only. Screens stay
-  bare until tapped: rows open in place (`fold()`), pages open with a view transition (`go()`).
-- Charges are added in the register (`openExp` / `saveExp` in `js/app.js`): the receipt in `#reg` prints live, and
-  "Ring it up" feeds, stamps and tears it. The charge is saved by `done()`, which also runs on a timer, so the
-  animation can never lose an entry. Sounds are synthesised with WebAudio; there are no audio files.
-- Features that need backend API 2 (shared notes, email alerts) hide themselves when `Store.api < 2`.
-- After changing any file in that folder, bump `V` in `sw.js` so installed copies update. New files must also be added
-  to `ASSETS` there.
-
 ## Develop, test, build
 
 Requires **Node 22.12+** (CI uses Node 22). All commands run from `trentontong/`.
