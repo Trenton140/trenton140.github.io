@@ -45,7 +45,7 @@
     window.addEventListener('unhandledrejection', fail);
 
     // scripts/web.sh fills these in. While developing they stay empty, so there is no progress and no saved copy.
-    const appBytes = 12981007, version = 'f317109aad9e';
+    const appBytes = 13035954, version = '014a4302e6e5';
 
     // Counts a second copy of each part as it arrives. The app gets the original, untouched.
     if (appBytes) {
@@ -72,6 +72,6 @@
       if (version && 'serviceWorker' in navigator) setTimeout(() => navigator.serviceWorker.register('sw.js?v=' + version).catch(() => {}), 4000);
     };
   </script>
-  <script src="grindlab.js?v=f317109aad9e"></script>
+  <script src="grindlab.js?v=014a4302e6e5"></script>
 </body>
 </html>
